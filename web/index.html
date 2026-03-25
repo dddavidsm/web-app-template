@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Northwind Orders</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <div id="app">
+      <section class="table-section">
+        <div id="spinner" class="spinner hidden">
+        <div class="spinner-circle"></div>
+        <span>Cargando datos...</span>
+      </div>
+        <h2>Northwind Orders (Facturas)</h2>
+        <div class="toolbar">
+          <button id="btn-nueva" type="button">Nueva factura</button>
+          <label for="search-input">Buscar:</label>
+          <input id="search-input" type="text" placeholder="Buscar por cliente, vendedor, fecha o ID" />
+        </div>
+        <table id="facturas-table">
+          <thead>
+            <tr>
+              <th>Codigo</th>
+              <th>Fecha</th>
+              <th>Cliente</th>
+              <th>Vendedor</th>
+              <th>IVA</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-body"></tbody>
+        </table>
+        <div class="pagination">
+          <button id="pag-prev" type="button">Anterior</button>
+          <span id="pag-info"></span>
+          <button id="pag-next" type="button">Siguiente</button>
+        </div>
+      </section>
+    </div>
+
+    <div id="factura-modal" class="modal hidden" aria-hidden="true">
+      <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <h3 id="modal-title">Factura</h3>
+        <form id="factura-form">
+          <input id="codfac" name="codfac" type="hidden" />
+
+          <label for="selCli">Cliente</label>
+          <select id="selCli" name="codcli" required></select>
+
+          <label for="selVen">Vendedor</label>
+          <select id="selVen" name="codven" required></select>
+
+          <label for="fecha">Fecha</label>
+          <input id="fecha" name="fecha" type="date" required />
+
+          <label for="iva">IVA</label>
+          <input id="iva" name="iva" type="number" min="0" max="100" step="1" required />
+
+          <div class="modal-actions">
+            <button type="submit">Guardar</button>
+            <button type="button" id="btn-cerrar">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
